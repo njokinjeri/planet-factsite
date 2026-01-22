@@ -3,6 +3,7 @@ import { useState, useEffect } from "react"
 import PlanetDetail from "./pages/PlanetDetail"
 import Navigation from "./components/Navigation"
 import AnimatedBackground from "./components/AnimatedBackground"
+import AstronautLoader from "./components/AstronautLoader"
 
 export default function App() {
     const [planets, setPlanets] = useState([])
@@ -17,17 +18,20 @@ export default function App() {
         })
         .catch((error) => console.error("Error fetching planets:", error))
     }, []);
-
-    if (loading) return <div>Loading Universe...</div>
     
     return (
-    <>
-    <AnimatedBackground />
-    <Navigation planets={planets}/>
-      <Routes>
-        <Route path="/" element={<Navigate to="/earth" replace />} />
-        <Route path="/:name" element={<PlanetDetail planets={planets} />} />
-      </Routes>
-    </>
-  )
+        <div className="relative w-full min-h-screen">
+            <AnimatedBackground />
+            {loading && <AstronautLoader />}
+            {!loading && (
+                <>
+                    <Navigation planets={planets}/>
+                    <Routes>
+                        <Route path="/" element={<Navigate to="/earth" replace />} />
+                        <Route path="/:name" element={<PlanetDetail planets={planets} />} />
+                    </Routes>
+                </>
+            )}
+        </div>
+    )
 }

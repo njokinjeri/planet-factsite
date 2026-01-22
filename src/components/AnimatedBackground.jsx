@@ -18,7 +18,7 @@ export default function AnimatedBackground() {
         star.className =
           "absolute bg-white rounded-full opacity-80";
 
-        const size = Math.random() < 0.8 ? 1 : 2;
+        const size = Math.random() < 0.7 ? 1 : Math.random() < 0.5 ? 2 : 3;
         star.style.width = `${size}px`;
         star.style.height = `${size}px`;
 
@@ -26,23 +26,26 @@ export default function AnimatedBackground() {
         star.style.left = `${Math.random() * 100}%`;
 
         containerRef.current.appendChild(star);
-        stars.push(star);
+        stars.push( { el:star, size });
       }
 
-      gsap.to(stars, {
-        opacity: () => Math.random(),
-        duration: () => Math.random() * 1 + 0.5,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        stagger: {
-          each: 0.02,
-          from: "random"
-        }
-      });
+      stars.forEach(({ el, size }) => {
+        const minOpacity = size === 1 ? 0.3 : size === 2 ? 0.5 : 0.7;
+        const maxOpacity = 1;
+
+        gsap.to(el, {
+          opacity: () => Math.random() * (maxOpacity - minOpacity) + minOpacity,
+          scale: () => Math.random() * 0.8 + 0.5,
+          duration: () => Math.random() * 1 + 0.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: Math.random(),
+        });
+      })
 
       return () => {
-        stars.forEach(star => star.remove());
+        stars.forEach(({ el }) => el.remove());
       };
     },
     { scope: containerRef }
@@ -51,7 +54,7 @@ export default function AnimatedBackground() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 -z-10 bg-[#000029] overflow-hidden"
+      className="fixed inset-0 bg-space-blue overflow-hidden -z-10 pointer-events-none"
     />
   );
 }
