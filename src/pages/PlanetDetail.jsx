@@ -19,7 +19,7 @@ export default function PlanetDetail({ planets }) {
     const source = currentPlanet[currentTab].source
     
     return (
-        <main className="p-4 text-white">
+        <main className="relative p-4 text-white z-0">
             <PlanetImage 
                 images={currentPlanet.images}
                 currentTab={currentTab}

@@ -20,7 +20,7 @@ export default function App() {
     }, []);
     
     return (
-        <div className="relative w-full min-h-screen">
+        <div className="relative w-full h-auto">
             <AnimatedBackground />
             {loading && <AstronautLoader />}
             {!loading && (
