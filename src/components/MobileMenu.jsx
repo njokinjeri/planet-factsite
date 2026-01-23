@@ -5,7 +5,7 @@ import bgStars from '/images/background-stars.svg'
 
 export default function MobileMenu({ planets, closeMenu }) {
     return (
-        <div className="fixed inset-0 top-22.25 bg-space-blue overflow-y-auto md:hidden z-50"
+        <div className="fixed inset-0 top-26.25 bg-space-blue overflow-y-auto md:hidden z-50"
              style={{
                 backgroundImage: `url(${bgStars})`,
                 backgroundSize: 'cover',
