@@ -10,7 +10,7 @@ export default function Navigation({ planets }) {
 
     return (
         <nav className="sticky top-0 bg-space-blue z-50 text-white font-spartan 
-                    flex justify-between items-center p-8 border-b border-white/20 
+                    flex justify-between items-center p-8 border-b-2 border-white/20 
                     md:flex-col md:justify-center md:gap-8 xl:flex-row xl:justify-between"
             style={{
                 backgroundImage: `url(${bgStars})`,
@@ -30,7 +30,7 @@ export default function Navigation({ planets }) {
                                     borderBottomColor: isActive ? color : "transparent",
                                     color: isActive ? color : ""
                                 })}
-                                className="border-b-4 md:pb-8.25 xl:pb-11.25 px-5 uppercase text-gray-400 hover:text-white 
+                                className="border-b-4 md:pb-8.5 xl:pb-11.25 px-5 uppercase text-gray-400 hover:text-white 
                                 font-bold transition-colors duration-200"
                             >
                             {planet.name.toUpperCase()}
