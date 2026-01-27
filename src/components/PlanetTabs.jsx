@@ -23,7 +23,7 @@ export default function PlanetTabs({ currentTab, setCurrentTab, planetName }) {
                                     font-bold uppercase transition-all duration-200
                                     pt-4 pb-4 -mb-px flex-1 md:flex md:gap-4 md:pl-8
                                     md:outline md:outline-white/20 hover:md:bg-white/10 focus:outline-none
-                                     ${isActive ? 'text-space-blue hover:text-white' : 'text-white/70 hover:text-white'}
+                                     ${isActive ? 'md:text-space-blue md:hover:text-white' : 'text-white/70 hover:text-white'}
                                      ${isActive ? 'border-b-4 border-(--active-color)' : 'border-b-4 border-transparent'}
                                      ${isActive ? 'md:bg-(--active-color)' : 'md:bg-transparent'}
                                      `}

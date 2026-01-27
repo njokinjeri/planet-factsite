@@ -35,8 +35,8 @@ export default function PlanetDetail({ planets }) {
                             md:items-start md:text-left
                             xl:col-start-2 xl:pt-20">
                 <h1 className="text-5xl font-antonio font-bold uppercase pb-4">{currentPlanet.name}</h1>
-                <p className="w-full h-40  font-spartan text-lg leading-8 text-gray-300 mb-8">{content}</p>
-                <div className="font-spartan text-base tracking-wide flex items-center gap-2 opacity-50 py-4">
+                <p className="w-full md:h-40 font-spartan text-lg leading-8 text-gray-300 mb-8">{content}</p>
+                <div className="font-spartan text-base tracking-wide flex items-center gap-2 opacity-50 md:py-4">
                     <span>Source :</span>
                     <a 
                         href={source}
